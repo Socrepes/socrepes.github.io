@@ -1,0 +1,13 @@
+lang: fr
+title: "So'Crêpes"
+description: "Crêpes faites maison à commander en ligne, à Amiens."
+url: https://socrepes.github.io
+baseurl: ""
+permalink: pretty
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - .bundle/
+  - .jekyll-cache/
