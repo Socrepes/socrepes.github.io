@@ -11,7 +11,7 @@ adresse: ""            # ex. "12 rue des Crêpes, 80000 Amiens"
 # Les commandes se font à l'avance : le client choisit une date et un créneau.
 # Le récapitulatif est aussi envoyé par WhatsApp et/ou e-mail.
 # WhatsApp : numéro au format international, chiffres uniquement (ex. "33612345678").
-whatsapp: "33745389057"  # 07 45 38 90 57 au format international (sans + ni espaces)
+whatsapp: "33605625660"  # 06 05 62 56 60 au format international (sans + ni espaces)
 email: "so.crepes4@gmail.com"  # ← ton adresse : à la validation, un e-mail déjà rempli s'ouvre chez le client
 telephone: ""
 devise: "€"
