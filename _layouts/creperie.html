@@ -75,6 +75,7 @@
         <div class="cr-side__nav" data-account-items></div>
         <p class="cr-side__label">Réglages & aide</p>
         <div class="cr-side__nav">
+          {% unless page.admin %}<button type="button" data-guide-open="client"><span aria-hidden="true">🧭</span> Comment ça marche ?</button>{% endunless %}
           <button type="button" data-install><span aria-hidden="true">📲</span> Installer l'application</button>
           <button type="button" data-goto="parametres"><span aria-hidden="true">⚙️</span> Paramètres</button>
           <a href="{{ '/#infos' | relative_url }}" data-side-link><span aria-hidden="true">🕒</span> Horaires & infos</a>
@@ -216,6 +217,8 @@
   <script>if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('{{ '/sw.js' | relative_url }}', { scope: '{{ '/' | relative_url }}' }).catch(function () {}); });</script>
   <script id="cr-firebase" type="application/json" data-admin="{{ '/admin/' | relative_url }}">{{ cr.firebase | jsonify }}</script>
   <script id="cr-fidelite" type="application/json">{{ cr.fidelite | jsonify }}</script>
+  <script id="cr-guide-cfg" type="application/json">{"delai_minimum_jours": {{ cr.delai_minimum_jours | jsonify }}, "delai_maximum_jours": {{ cr.delai_maximum_jours | jsonify }}, "limite_creneau": {{ cr.limite_creneau | jsonify }}, "fidelite": {{ cr.fidelite | jsonify }}, "minimum_livraison": {{ cr.minimum_livraison | jsonify }}, "frais_livraison": {{ cr.frais_livraison | jsonify }}, "paiement_au_retrait": {{ cr.paiement_au_retrait | jsonify }}, "paypal": {% if cr.paypal_client_id != "" %}true{% else %}false{% endif %}, "whatsapp": {% if cr.whatsapp != "" %}true{% else %}false{% endif %}}</script>
+  <script src="{{ '/assets/js/creperie-guide.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   <script src="{{ '/assets/js/creperie-compte.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   {% if page.admin %}<script src="{{ '/assets/js/creperie-admin.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% elsif page.simple %}{% else %}<script src="{{ '/assets/js/creperie.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
 </body>

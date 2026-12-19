@@ -36,7 +36,60 @@
     if (!u) return state('login');
     if (!ACC.admin()) { $('[data-uid]').textContent = u.uid; return state('notadmin'); }
     state('ok'); loadData();
+    // 1re visite de l'Espace gestion sur cet appareil : guide de démarrage
+    if (window.CR_GUIDE && !guideShown) { guideShown = true; setTimeout(function () { window.CR_GUIDE.once('gestion'); }, 600); }
   }
+  var guideShown = false;
+
+  // ---- Guide de l'Espace gestion (réservé aux comptes gestion) ---------------
+  (function () {
+    var R = $('[data-admin-root]').dataset;
+    var wa = String(R.wa || ''), tel = wa.indexOf('33') === 0 ? '0' + wa.slice(2) : wa;
+    tel = tel.replace(/(\d{2})(?=\d)/g, '$1 ');
+    var lc = Number(R.limCommandes || 0), lk = Number(R.limCrepes || 0), fn = Number(R.fidN || 0);
+    var lim = [lc ? lc + ' commandes' : '', lk ? lk + ' crêpes' : ''].filter(Boolean).join(' ou ');
+    var steps = [
+      { ic: '📊', t: 'Bienvenue dans l\'Espace gestion',
+        p: '<p>Cet espace est <b>réservé aux comptes gestion</b>. Ici, tu suis <b>toutes les commandes en direct</b> et tes <b>clients</b>.</p>' +
+           '<p class="cr-guide__soft">Ce guide prend 1 minute. Tu pourras le revoir avec le bouton <b>❓ Guide</b> en haut de la page.</p>' },
+      { ic: '🔔', t: 'Comment arrivent les commandes',
+        p: '<ul>' + (wa ? '<li>Le client t\'envoie sa commande <b>sur WhatsApp</b> (' + tel + '), avec le récapitulatif déjà écrit.</li>' : '') +
+           '<li>Elle <b>apparaît aussi ici toute seule</b>, sans recharger la page.</li>' +
+           '<li>Appuie sur <b>« 🔕 Activer les alertes »</b> : un son et une notification te préviennent à chaque nouvelle commande, <b>tant que cette page reste ouverte</b>.</li></ul>' +
+           '<p class="cr-guide__soft">Astuce : installe l\'appli sur ton téléphone (menu ☰ → Installer l\'application) et laisse l\'Espace gestion ouvert pendant le service.</p>' },
+      { ic: '📈', t: 'Tes chiffres en un coup d\'œil',
+        p: '<p>En haut de la page :</p><ul><li>📦 le nombre de <b>commandes</b> (et sur les 30 derniers jours) ;</li>' +
+           '<li>⏰ les commandes <b>à préparer</b> (aujourd\'hui et après) ;</li>' +
+           '<li>💶 le <b>chiffre d\'affaires</b> et le panier moyen ;</li><li>👥 le nombre de <b>clients</b> et d\'habitués.</li></ul>' +
+           '<p class="cr-guide__soft">Les commandes annulées ne sont pas comptées.</p>' },
+      { ic: '📦', t: 'Retrouver une commande',
+        p: '<ul><li>Filtres : <b>À venir</b>, <b>Aujourd\'hui</b>, <b>Nouvelles</b> ou <b>Toutes</b>.</li>' +
+           '<li>La <b>recherche</b> trouve une commande par nom, téléphone ou numéro de commande.</li>' +
+           '<li>Chaque commande montre le client, son téléphone, le jour et le créneau, les crêpes, le total et le paiement.</li>' +
+           '<li><b>↻ Actualiser</b> recharge la liste si besoin.</li></ul>' },
+      { ic: '✅', t: 'Faire avancer une commande',
+        p: '<p>Change le <b>statut</b> avec le menu de chaque commande :</p>' +
+           '<p class="cr-guide__flow"><span>🆕 Nouvelle</span>→<span>👩‍🍳 En préparation</span>→<span>✅ Prête</span>→<span>📦 Récupérée</span></p>' +
+           '<ul><li>Réponds au client sur WhatsApp pour <b>confirmer</b>, puis passe la commande en préparation.</li>' +
+           '<li><b>✖️ Annulée</b> libère automatiquement sa place dans le créneau.</li></ul>' },
+      { ic: '⏱️', t: 'Les créneaux',
+        p: (lim ? '<p>Chaque créneau accepte au maximum <b>' + lim + '</b> (le premier des deux atteint).</p>' +
+           '<ul><li>Les clients voient <b>« Plus que N places »</b> puis <b>« Complet »</b> : impossible de dépasser.</li>' +
+           '<li>Une commande annulée rend sa place ; si tu la remets, elle la reprend.</li></ul>'
+         : '<p>Les clients choisissent un jour et un créneau de retrait ou de livraison.</p>') },
+      { ic: '👥', t: 'Tes clients',
+        p: '<ul><li>Onglet <b>Clients</b> : nombre de commandes, total dépensé, dernière commande.</li>' +
+           (R.fidHab ? '<li>⭐ <b>Habitué</b> : à partir de ' + R.fidHab + ' commandes.</li>' : '') +
+           (fn ? '<li>🎁 <b>Récompense à offrir</b> : ' + esc(R.fidCadeau || '') + ' toutes les ' + fn + ' commandes. Pense à l\'offrir au retrait !</li>' : '') +
+           '<li>Clique sur un nom pour <b>voir ses commandes</b>.</li>' +
+           '<li><b>⬇︎ Exporter les clients (CSV)</b> : la liste s\'ouvre dans Excel ou Google Sheets.</li></ul>' },
+      { ic: '🛠️', t: 'Modifier le site',
+        p: '<ul><li>La <b>carte, les prix, les photos, les horaires, les créneaux</b> et le <b>numéro WhatsApp</b> se changent dans le fichier de réglages du site (<code>_data/creperie.yml</code> sur GitHub) : demande à la personne qui s\'occupe du site.</li>' +
+           '<li><b>Donner l\'accès gestion à quelqu\'un</b> : il crée son compte et ouvre l\'Espace gestion, qui lui affiche son identifiant ; ajoute cet identifiant dans Firebase → Firestore → collection <code>admins</code>.</li></ul>' +
+           '<p class="cr-guide__soft">Bon service ! 🥞</p>' }
+    ];
+    if (window.CR_GUIDE) window.CR_GUIDE.add('gestion', { titre: 'Guide de l\'Espace gestion', steps: steps });
+  })();
   if (ACC) ACC.onChange(check);
   check();
 

@@ -7,7 +7,7 @@ permalink: /admin/
 admin: true
 ---
 {%- assign cr = site.data.creperie -%}
-<section class="ad" data-admin-root>
+<section class="ad" data-admin-root data-wa="{{ cr.whatsapp }}" data-lim-commandes="{{ cr.limite_creneau.commandes }}" data-lim-crepes="{{ cr.limite_creneau.crepes }}" data-fid-n="{{ cr.fidelite.commandes_pour_cadeau }}" data-fid-cadeau="{{ cr.fidelite.cadeau | escape }}" data-fid-hab="{{ cr.fidelite.client_regulier }}">
   <div class="cr-wrap">
     <header class="ad-head">
       <div>
@@ -15,6 +15,7 @@ admin: true
         <h1 class="cr-h2">Espace gestion</h1>
       </div>
       <div class="ad-head__actions" data-when="ok" hidden>
+        <button type="button" class="cr-btn cr-btn--ghost cr-btn--sm" data-guide-open="gestion">❓ Guide</button>
         <button type="button" class="cr-btn cr-btn--ghost cr-btn--sm ad-alerts" data-alerts>🔕 Activer les alertes</button>
         <button type="button" class="cr-btn cr-btn--ghost cr-btn--sm" data-refresh>↻ Actualiser</button>
         <button type="button" class="cr-btn cr-btn--ghost cr-btn--sm" data-export>⬇︎ Exporter les clients (CSV)</button>

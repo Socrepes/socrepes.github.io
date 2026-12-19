@@ -75,6 +75,12 @@ service cloud.firestore {
 
 Fichiers : layout [`_layouts/creperie.html`](_layouts/creperie.html) (en-tête, menu latéral), styles [`assets/css/creperie.css`](assets/css/creperie.css), scripts [`assets/js/creperie.js`](assets/js/creperie.js) (carte, panier, commande, paiement), [`assets/js/creperie-compte.js`](assets/js/creperie-compte.js) (menu, comptes, fidélité, paramètres) et [`assets/js/creperie-admin.js`](assets/js/creperie-admin.js) (Espace gestion, page [`creperie/admin/`](creperie/admin/index.html)).
 
+### Guides de démarrage
+
+- **Clients** : à la création d'un compte (e-mail ou 1re connexion Google), un guide pas à pas « Comment ça marche ? » s'ouvre. Il reste accessible dans le menu ☰ → *Comment ça marche ?*.
+- **Espace gestion** : à la 1re ouverture de `/admin/` sur un appareil, un guide réservé aux comptes gestion explique les commandes, statuts, créneaux, clients et réglages. Bouton **❓ Guide** pour le revoir.
+- Code : `assets/js/creperie-guide.js` (fenêtre + guide client) ; les étapes du guide gestion sont dans `assets/js/creperie-admin.js`.
+
 ### À reprendre plus tard : notifications automatiques des commandes
 
 Décision du 19/12/2026 : on reste pour l'instant sur **WhatsApp** (à la validation, WhatsApp s'ouvre chez le client avec la commande déjà rédigée) et sur l'**Espace gestion** (`/admin/`, qui sonne à chaque commande tant que l'onglet est ouvert). **Quand on reparle de notifications, rappeler la solution ci-dessous.**

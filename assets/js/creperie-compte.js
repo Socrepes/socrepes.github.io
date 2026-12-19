@@ -314,12 +314,15 @@
           user = u; profil = {}; isAdmin = false; fidCount = null;
           var done = function () {
             ready = true;
+            if (u && newAccount && viaGoogle) welcomeGuide(profil.nom);
+            newAccount = false; if (u) viaGoogle = false;
             if (first) { first = false; pending.splice(0).forEach(sendOrder); }
             emit();
           };
           if (!u) return done();
           db.collection('users').doc(u.uid).get().then(function (d) {
             profil = Object.assign({ email: u.email, nom: u.displayName || '' }, d.exists ? d.data() : {});
+            if (!d.exists) newAccount = true;
             if (!d.exists || d.data().email !== u.email) db.collection('users').doc(u.uid).set({ email: u.email }, { merge: true }).catch(function () {});
           }).catch(function () { profil = { email: u.email, nom: u.displayName || '' }; })
             .then(function () { return Promise.all([checkAdmin(), loadFid()]); })
@@ -330,6 +333,14 @@
   }
 
   function afterAuth(msg) { toast(msg); show('menu'); }
+  // Nouveau compte : on propose le guide « Comment ça marche ? » (pas sur l'Espace gestion)
+  var newAccount = false, viaGoogle = false;
+  var ADMIN_PAGE = !!document.querySelector('[data-admin-root]');
+  function welcomeGuide(nom) {
+    newAccount = false;
+    if (!window.CR_GUIDE || ADMIN_PAGE) return;
+    setTimeout(function () { closeSide(); window.CR_GUIDE.open('client', { prenom: String(nom || '').trim().split(/\s+/)[0] }); }, 500);
+  }
   function login(f) {
     if (!auth) return formErr(f, 'Connexion en cours de chargement, réessaie dans un instant.');
     busy(f, true); formErr(f, '');
@@ -349,12 +360,13 @@
         return db.collection('users').doc(cred.user.uid).set(Object.assign({ cree_le: new Date().toISOString(), email: cred.user.email }, p), { merge: true })
           .then(function () { profil = Object.assign({ email: cred.user.email }, p); emit(); });
       })
-      .then(function () { f.reset(); afterAuth('Compte créé ✓ Bienvenue chez So\'Crêpes !'); })
+      .then(function () { f.reset(); afterAuth('Compte créé ✓ Bienvenue chez So\'Crêpes !'); welcomeGuide(p.nom); })
       .catch(function (err) { formErr(f, fbMsg(err)); }).then(function () { busy(f, false); });
   }
   function google() {
     if (!ONLINE) { show('profil'); return; }
     if (!auth) return;
+    viaGoogle = true;
     auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
       .then(function () { afterAuth('Connexion avec Google réussie ✓'); })
       .catch(function (err) { var f = $('.cr-view:not([hidden]) form', side); if (f) formErr(f, fbMsg(err)); });

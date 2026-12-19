@@ -547,3 +547,35 @@ html.cr-no-motion *, html.cr-no-motion *::before, html.cr-no-motion *::after { a
 .cr-install strong { color: var(--choco); }
 .cr-install__steps { margin: 0 0 12px; padding-left: 22px; display: grid; gap: 8px; font-size: .95rem; }
 .cr-footer__copy .cr-linkbtn { color: inherit; font: inherit; text-decoration: underline; }
+
+/* ---- Guide de démarrage (tutoriel pas à pas) ---- */
+.cr-guide { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px; opacity: 0; transition: opacity .2s; }
+.cr-guide.is-open { opacity: 1; }
+.cr-guide__bg { position: absolute; inset: 0; background: rgba(74, 21, 50, .55); backdrop-filter: blur(3px); }
+.cr-guide__card { position: relative; width: min(460px, 100%); max-height: calc(100dvh - 32px); overflow: auto; background: var(--blanc); border-radius: 28px; box-shadow: var(--ombre-forte); padding: 18px 24px 16px; text-align: center; transform: translateY(14px) scale(.98); transition: transform .25s; }
+.cr-guide.is-open .cr-guide__card { transform: none; }
+.cr-guide__card.is-anim .cr-guide__ic, .cr-guide__card.is-anim .cr-guide__t, .cr-guide__card.is-anim .cr-guide__p { animation: cr-guide-in .3s ease both; }
+@keyframes cr-guide-in { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+.cr-guide__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cr-guide__name { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--choco-2); background: var(--creme-2); padding: 4px 12px; border-radius: 999px; }
+.cr-guide__x { border: 0; background: none; font-size: 1.1rem; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; color: var(--doux); }
+.cr-guide__x:hover { background: var(--creme-2); }
+.cr-guide__ic { font-size: 3.2rem; line-height: 1; width: 92px; height: 92px; margin: 6px auto 10px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 30% 30%, var(--beurre), var(--creme-2)); }
+.cr-guide__t { font-family: "Fredoka", "DM Sans", sans-serif; font-size: 1.45rem; line-height: 1.2; margin: 0 0 10px; outline: none; }
+.cr-guide__p { text-align: left; font-size: .98rem; color: var(--choco); }
+.cr-guide__p p { margin: 0 0 10px; }
+.cr-guide__p ul { margin: 0 0 10px; padding-left: 1.2em; }
+.cr-guide__p li { margin-bottom: 6px; }
+.cr-guide__p code { background: var(--creme-2); padding: 1px 6px; border-radius: 6px; font-size: .88em; }
+.cr-guide__soft { color: var(--doux); font-size: .9rem; }
+.cr-guide__flow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; color: var(--doux); }
+.cr-guide__flow span { background: var(--creme-2); color: var(--choco); padding: 3px 10px; border-radius: 999px; font-size: .85rem; font-weight: 600; }
+.cr-guide__dots { display: flex; justify-content: center; gap: 6px; margin: 14px 0 4px; }
+.cr-guide__dots span { width: 8px; height: 8px; border-radius: 999px; background: var(--ligne); transition: .25s; }
+.cr-guide__dots span.is-on { width: 24px; background: var(--choco); }
+.cr-guide__count { margin: 0 0 12px; font-size: .8rem; color: var(--doux); }
+.cr-guide__btns { display: flex; gap: 10px; justify-content: space-between; }
+.cr-guide__btns .cr-btn--primary { flex: 1; }
+.cr-guide__skip { margin-top: 10px; font-size: .88rem; color: var(--doux); }
+html.cr-guide-open { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .cr-guide, .cr-guide__card { transition: none; } .cr-guide__card.is-anim * { animation: none !important; } }
