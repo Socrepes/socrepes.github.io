@@ -483,9 +483,6 @@
 
     // ouvre directement WhatsApp (ou l'e-mail) avec le message prêt,
     // après avoir laissé partir la notification et l'enregistrement (1,5 s maximum)
-    if (auto1) Promise.race([ntfyDone, new Promise(function (r) { setTimeout(r, 1500); })]).then(function () {
-      setTimeout(function () { window.location.href = auto1; }, 700);
-    });
 
     try { localStorage.setItem('creperie-derniere-commande', JSON.stringify({ no: state.orderNo, texte: text })); } catch (e) {}
     if (ACC) {
@@ -500,6 +497,16 @@
         if (ok === false) $('[data-done-msg]').textContent += ' ⚠️ L\'envoi automatique a échoué : envoie-nous ton récapitulatif avec un des boutons ci-dessous.';
       });
     }
+
+    // ouvre directement WhatsApp (ou l'e-mail) avec le message prêt, dès que la commande
+    // est enregistrée (1 s maximum). Sur téléphone, on ouvre l'appli WhatsApp directement
+    // (whatsapp://), sans passer par la page web wa.me qui ralentit l'ouverture.
+    var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    var autoUrl = wa && mobile ? 'whatsapp://send?phone=' + CFG.whatsapp + '&text=' + encodeURIComponent(intro) : auto1;
+    var saved = (ACC && ACC.online && sent && sent.then) ? sent : Promise.resolve();
+    if (autoUrl) Promise.race([saved.catch(function () {}), new Promise(function (r) { setTimeout(r, 1000); })]).then(function () {
+      window.location.href = autoUrl;
+    });
     cart = {}; save();
     go(4);
     $$('[data-cart-count]').forEach(function (el) { el.textContent = 0; });
